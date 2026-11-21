@@ -694,6 +694,52 @@ if (dl) {
   linkAddBtn.addEventListener('click', () => addLinkRow(true));
   function profileLinks() { return linkRows().map((row) => $('input', row).value.trim()).filter(Boolean); }
 
+  /* ---- "something else" niche ---- */
+  const nicheOtherInput = $('.vniche-other', vm);
+  function updateNicheOther(focus) {
+    const show = st.pick.niche.includes('Something else');
+    nicheOtherInput.hidden = !show;
+    if (!show) nicheOtherInput.value = '';
+    else if (focus) nicheOtherInput.focus({ preventScroll: true });
+  }
+  function nicheLabels() {
+    return st.pick.niche.map((n) => (n === 'Something else' && nicheOtherInput.value.trim()) ? nicheOtherInput.value.trim() : n);
+  }
+
+  /* ---- audience-location tags ---- */
+  const audTagsWrap = $('#vAudTags'), audInput = $('#vAudInput'), audHidden = form.elements.audience_country;
+  function audTags() { return $$('.vtag', audTagsWrap).map((t) => t.dataset.v); }
+  function syncAudHidden() { audHidden.value = audTags().join(', '); }
+  function addAudTag(raw) {
+    const val = raw.trim().replace(/,\s*$/, '').trim();
+    if (!val) return;
+    const tag = document.createElement('span');
+    tag.className = 'vtag'; tag.dataset.v = val;
+    const label = document.createElement('span'); label.textContent = val;
+    const rm = document.createElement('button'); rm.type = 'button'; rm.setAttribute('aria-label', 'Remove ' + val); rm.textContent = '✕';
+    tag.append(label, rm);
+    audTagsWrap.insertBefore(tag, audInput);
+    syncAudHidden();
+  }
+  audTagsWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('.vtag button');
+    if (!btn) return;
+    btn.closest('.vtag').remove();
+    syncAudHidden(); errEl.hidden = true;
+  });
+  audInput.addEventListener('keydown', (e) => {
+    if (e.key === ',' || e.key === 'Enter') { e.preventDefault(); addAudTag(audInput.value); audInput.value = ''; errEl.hidden = true; }
+    else if (e.key === 'Backspace' && !audInput.value) { const tags = $$('.vtag', audTagsWrap); if (tags.length) { tags[tags.length - 1].remove(); syncAudHidden(); } }
+  });
+  audInput.addEventListener('paste', (e) => {
+    const text = (e.clipboardData || window.clipboardData).getData('text');
+    if (!text.includes(',')) return;
+    e.preventDefault();
+    text.split(',').forEach((part) => addAudTag(part));
+    audInput.value = ''; errEl.hidden = true;
+  });
+  audInput.addEventListener('blur', () => { if (audInput.value.trim()) { addAudTag(audInput.value); audInput.value = ''; } });
+
   /* ---- live ID card ---- */
   const q = (id) => document.getElementById(id);
   const card = { av: q('vcAv'), name: q('vcName'), plat: q('vcPlat'), niche: q('vcNiche'), aud: q('vcAud'), country: q('vcCountry') };
@@ -705,7 +751,7 @@ if (dl) {
     const initials = name ? name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') : '?';
     if (card.av.textContent !== initials) { card.av.textContent = initials; if (!reduce) { card.av.classList.add('pop'); setTimeout(() => card.av.classList.remove('pop'), 260); } }
     setCard(card.plat, st.pick.platform.join(', '), 'your platform');
-    setCard(card.niche, st.pick.niche.join(', '), 'your niche');
+    setCard(card.niche, nicheLabels().join(', '), 'your niche');
     setCard(card.aud, st.pick.audience, 'your size');
     setCard(card.country, f.country.value.trim(), 'your country');
     if (pop && !reduce) gsap.fromTo('.vcard__in', { scale: 0.97 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' });
@@ -719,9 +765,10 @@ if (dl) {
       b.addEventListener('click', () => {
         const val = b.dataset.v.replace(/&amp;/g, '&');
         if (multi) {
-          const list = st.pick[key], idx = list.indexOf(val);
-          if (idx === -1) list.push(val); else list.splice(idx, 1);
-          b.setAttribute('aria-checked', String(idx === -1));
+          const list = st.pick[key], idx = list.indexOf(val), added = idx === -1;
+          if (added) list.push(val); else list.splice(idx, 1);
+          b.setAttribute('aria-checked', String(added));
+          if (key === 'niche') updateNicheOther(added && val === 'Something else');
         } else {
           st.pick[key] = val;
           btns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
@@ -764,8 +811,10 @@ if (dl) {
       if (!st.pick.platform.length) return 'Pick at least one platform.';
       if (!st.pick.audience) return 'Pick your audience size.';
       if (!profileLinks().length) return fail('Please add a link to at least one profile.', $('input', linkRows()[0]));
-      if (!f.audience_country.value.trim()) return fail('Please tell us where your audience is.', f.audience_country);
+      if (audInput.value.trim()) { addAudTag(audInput.value); audInput.value = ''; }
+      if (!audTags().length) return fail('Please tell us where your audience is.', audInput);
       if (!st.pick.niche.length) return 'Pick at least one niche.';
+      if (st.pick.niche.includes('Something else') && !nicheOtherInput.value.trim()) return fail('Please tell us what you make.', nicheOtherInput);
     }
     return '';
   }
@@ -782,7 +831,7 @@ if (dl) {
     const finish = () => success(f.name.value.trim());
     if (f._gotcha.value) return finish(); // honeypot: pretend success for bots
     st.busy = true; nextBtn.disabled = true; $('span', nextBtn).textContent = 'Sending…';
-    const app = { name: f.name.value.trim(), email: f.email.value.trim(), country: f.country.value.trim(), platform: st.pick.platform.join(', '), audience: st.pick.audience, profile: profileLinks().join(', '), audience_country: f.audience_country.value.trim(), niche: st.pick.niche.join(', '), why: f.why.value.trim() };
+    const app = { name: f.name.value.trim(), email: f.email.value.trim(), country: f.country.value.trim(), platform: st.pick.platform.join(', '), audience: st.pick.audience, profile: profileLinks().join(', '), audience_country: audTags().join(', '), niche: nicheLabels().join(', '), why: f.why.value.trim() };
     try {
       const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...app, _subject: 'Veripals application — ' + app.name }) });
@@ -812,6 +861,8 @@ if (dl) {
     $$('[aria-invalid]', vm).forEach((el) => el.removeAttribute('aria-invalid'));
     linkRows().slice(1).forEach((row) => row.remove());
     refreshLinkRemoveButtons();
+    $$('.vtag', audTagsWrap).forEach((t) => t.remove()); audInput.value = '';
+    nicheOtherInput.hidden = true; nicheOtherInput.value = '';
     done.hidden = true; form.hidden = false; $('.vm__head', vm).style.visibility = '';
     $('.vcard__stamp').style.opacity = 0; paintCard(false); showStep(1);
   }

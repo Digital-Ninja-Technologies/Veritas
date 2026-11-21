@@ -256,7 +256,12 @@
               </div>
               <button type="button" class="vlink-add" id="vLinkAdd"><span>+ Add another link</span></button>
             </div>
-            <label>Where your audience is<input name="audience_country" type="text" placeholder="Nigeria, Ghana, UK…"></label>
+            <div class="vgroup"><p class="vlabel" id="gl-audcountry">Where your audience is</p>
+              <div class="vtags" id="vAudTags" aria-labelledby="gl-audcountry">
+                <input id="vAudInput" type="text" placeholder="Nigeria, then comma or enter…" aria-label="Add a country" autocomplete="off">
+              </div>
+              <input type="hidden" name="audience_country">
+            </div>
             <div class="vgroup"><p class="vlabel" id="gl-niche">What do you make <em>(pick all that apply)</em></p>
               <div class="vchips" role="group" aria-labelledby="gl-niche" data-group="niche">
                 <button type="button" role="checkbox" aria-checked="false" data-v="Freelancing &amp; career">Freelancing</button>
@@ -268,6 +273,7 @@
                 <button type="button" role="checkbox" aria-checked="false" data-v="Lifestyle">Lifestyle</button>
                 <button type="button" role="checkbox" aria-checked="false" data-v="Something else">Something else</button>
               </div>
+              <input class="vniche-other" name="niche_other" type="text" placeholder="Tell us what you make" aria-label="Describe your niche" hidden>
             </div>
           </section>
 
