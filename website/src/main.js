@@ -324,7 +324,7 @@ function runLoader() {
   const track = $('#curTrack');
   if (!track || reduce) return;
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 961px)', () => {
+  mm.add('(min-width: 1px)', () => {
     const dist = () => Math.max(0, track.scrollWidth - innerWidth);
     gsap.to(track, {
       x: () => -dist(), ease: 'none',
