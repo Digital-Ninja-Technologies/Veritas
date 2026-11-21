@@ -665,8 +665,34 @@ if (dl) {
   const form = $('#vForm'), steps = $$('.vstep', vm), bars = $$('.vm__prog i', vm);
   const label = $('#vStepLabel'), backBtn = $('#vBack'), nextBtn = $('#vNext'), errEl = $('.vm__err', vm), done = $('#vDone');
   const NAMES = ['About you', 'Your audience', 'Your pitch'];
-  const st = { step: 1, open: false, sent: false, busy: false, pick: { platform: '', audience: '', niche: '' } };
+  const st = { step: 1, open: false, sent: false, busy: false, pick: { platform: [], audience: '', niche: [] } };
   let lastFocus = null;
+
+  /* ---- repeatable profile links ---- */
+  const linksWrap = $('#vLinks'), linkAddBtn = $('#vLinkAdd');
+  function linkRows() { return $$('.vlink-row', linksWrap); }
+  function refreshLinkRemoveButtons() {
+    const rows = linkRows();
+    rows.forEach((row) => { $('.vlink-remove', row).hidden = rows.length < 2; });
+  }
+  function addLinkRow(focus) {
+    const row = linkRows()[0].cloneNode(true);
+    $('input', row).value = '';
+    linksWrap.appendChild(row);
+    refreshLinkRemoveButtons();
+    if (focus) $('input', row).focus({ preventScroll: true });
+  }
+  linksWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('.vlink-remove');
+    if (!btn) return;
+    const rows = linkRows();
+    if (rows.length < 2) return;
+    btn.closest('.vlink-row').remove();
+    refreshLinkRemoveButtons();
+    errEl.hidden = true;
+  });
+  linkAddBtn.addEventListener('click', () => addLinkRow(true));
+  function profileLinks() { return linkRows().map((row) => $('input', row).value.trim()).filter(Boolean); }
 
   /* ---- live ID card ---- */
   const q = (id) => document.getElementById(id);
@@ -678,8 +704,8 @@ if (dl) {
     setCard(card.name, name, 'Your name');
     const initials = name ? name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') : '?';
     if (card.av.textContent !== initials) { card.av.textContent = initials; if (!reduce) { card.av.classList.add('pop'); setTimeout(() => card.av.classList.remove('pop'), 260); } }
-    setCard(card.plat, st.pick.platform, 'your platform');
-    setCard(card.niche, st.pick.niche.replace(/&amp;/g, '&'), 'your niche');
+    setCard(card.plat, st.pick.platform.join(', '), 'your platform');
+    setCard(card.niche, st.pick.niche.join(', '), 'your niche');
     setCard(card.aud, st.pick.audience, 'your size');
     setCard(card.country, f.country.value.trim(), 'your country');
     if (pop && !reduce) gsap.fromTo('.vcard__in', { scale: 0.97 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' });
@@ -688,16 +714,23 @@ if (dl) {
 
   /* ---- chips ---- */
   $$('.vchips', vm).forEach((group) => {
-    const btns = $$('button', group), key = group.dataset.group;
+    const btns = $$('button', group), key = group.dataset.group, multi = group.getAttribute('role') === 'group';
     btns.forEach((b, i) => {
       b.addEventListener('click', () => {
-        st.pick[key] = b.dataset.v.replace(/&amp;/g, '&');
-        btns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+        const val = b.dataset.v.replace(/&amp;/g, '&');
+        if (multi) {
+          const list = st.pick[key], idx = list.indexOf(val);
+          if (idx === -1) list.push(val); else list.splice(idx, 1);
+          b.setAttribute('aria-checked', String(idx === -1));
+        } else {
+          st.pick[key] = val;
+          btns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+        }
         errEl.hidden = true; paintCard(true);
       });
       b.addEventListener('keydown', (e) => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault(); const n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length]; n.focus(); n.click();
+        e.preventDefault(); const n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length]; n.focus(); if (!multi) n.click();
       });
     });
   });
@@ -728,11 +761,11 @@ if (dl) {
       if (!f.country.value.trim()) return fail('Please tell us your country.', f.country);
     }
     if (n === 2) {
-      if (!st.pick.platform) return 'Pick your main platform.';
+      if (!st.pick.platform.length) return 'Pick at least one platform.';
       if (!st.pick.audience) return 'Pick your audience size.';
-      if (!f.profile.value.trim()) return fail('Please add a link to your main profile.', f.profile);
+      if (!profileLinks().length) return fail('Please add a link to at least one profile.', $('input', linkRows()[0]));
       if (!f.audience_country.value.trim()) return fail('Please tell us where your audience is.', f.audience_country);
-      if (!st.pick.niche) return 'Pick what you make.';
+      if (!st.pick.niche.length) return 'Pick at least one niche.';
     }
     return '';
   }
@@ -749,7 +782,7 @@ if (dl) {
     const finish = () => success(f.name.value.trim());
     if (f._gotcha.value) return finish(); // honeypot: pretend success for bots
     st.busy = true; nextBtn.disabled = true; $('span', nextBtn).textContent = 'Sending…';
-    const app = { name: f.name.value.trim(), email: f.email.value.trim(), country: f.country.value.trim(), platform: st.pick.platform, audience: st.pick.audience, profile: f.profile.value.trim(), audience_country: f.audience_country.value.trim(), niche: st.pick.niche, why: f.why.value.trim() };
+    const app = { name: f.name.value.trim(), email: f.email.value.trim(), country: f.country.value.trim(), platform: st.pick.platform.join(', '), audience: st.pick.audience, profile: profileLinks().join(', '), audience_country: f.audience_country.value.trim(), niche: st.pick.niche.join(', '), why: f.why.value.trim() };
     try {
       const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...app, _subject: 'Veripals application — ' + app.name }) });
@@ -774,9 +807,11 @@ if (dl) {
   }
 
   function resetAll() {
-    form.reset(); st.pick = { platform: '', audience: '', niche: '' }; st.sent = false;
+    form.reset(); st.pick = { platform: [], audience: '', niche: [] }; st.sent = false;
     $$('.vchips button', vm).forEach((b) => b.setAttribute('aria-checked', 'false'));
     $$('[aria-invalid]', vm).forEach((el) => el.removeAttribute('aria-invalid'));
+    linkRows().slice(1).forEach((row) => row.remove());
+    refreshLinkRemoveButtons();
     done.hidden = true; form.hidden = false; $('.vm__head', vm).style.visibility = '';
     $('.vcard__stamp').style.opacity = 0; paintCard(false); showStep(1);
   }

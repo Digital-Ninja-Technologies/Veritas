@@ -226,16 +226,16 @@
 
           <section class="vstep" data-step="2" aria-label="Your audience">
             <h3>Now, where do you hang out?</h3>
-            <div class="vgroup"><p class="vlabel" id="gl-platform">Main platform</p>
-              <div class="vchips" role="radiogroup" aria-labelledby="gl-platform" data-group="platform">
-                <button type="button" role="radio" aria-checked="false" data-v="TikTok">TikTok</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Instagram">Instagram</button>
-                <button type="button" role="radio" aria-checked="false" data-v="X / Twitter">X</button>
-                <button type="button" role="radio" aria-checked="false" data-v="YouTube">YouTube</button>
-                <button type="button" role="radio" aria-checked="false" data-v="LinkedIn">LinkedIn</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Newsletter">Newsletter</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Community">Community</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Other">Other</button>
+            <div class="vgroup"><p class="vlabel" id="gl-platform">Where you hang out <em>(pick all that apply)</em></p>
+              <div class="vchips" role="group" aria-labelledby="gl-platform" data-group="platform">
+                <button type="button" role="checkbox" aria-checked="false" data-v="TikTok">TikTok</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Instagram">Instagram</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="X / Twitter">X</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="YouTube">YouTube</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="LinkedIn">LinkedIn</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Newsletter">Newsletter</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Community">Community</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Other">Other</button>
               </div>
             </div>
             <div class="vgroup"><p class="vlabel" id="gl-audience">Audience size</p>
@@ -247,18 +247,26 @@
                 <button type="button" role="radio" aria-checked="false" data-v="250k+">250k+</button>
               </div>
             </div>
-            <label>Link to your main profile<input name="profile" type="text" inputmode="url" autocomplete="url" placeholder="https://…"></label>
+            <div class="vgroup"><p class="vlabel" id="gl-links">Links to your profiles</p>
+              <div class="vlinks" id="vLinks" aria-labelledby="gl-links">
+                <div class="vlink-row">
+                  <input name="profile[]" type="text" inputmode="url" autocomplete="url" placeholder="https://…" aria-label="Profile link">
+                  <button type="button" class="vlink-remove" aria-label="Remove this link" hidden>✕</button>
+                </div>
+              </div>
+              <button type="button" class="vlink-add" id="vLinkAdd"><span>+ Add another link</span></button>
+            </div>
             <label>Where your audience is<input name="audience_country" type="text" placeholder="Nigeria, Ghana, UK…"></label>
-            <div class="vgroup"><p class="vlabel" id="gl-niche">What do you make?</p>
-              <div class="vchips" role="radiogroup" aria-labelledby="gl-niche" data-group="niche">
-                <button type="button" role="radio" aria-checked="false" data-v="Freelancing &amp; career">Freelancing</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Tech &amp; dev">Tech &amp; dev</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Design">Design</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Writing">Writing</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Money &amp; finance">Money</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Comedy &amp; skits">Comedy</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Lifestyle">Lifestyle</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Something else">Something else</button>
+            <div class="vgroup"><p class="vlabel" id="gl-niche">What do you make <em>(pick all that apply)</em></p>
+              <div class="vchips" role="group" aria-labelledby="gl-niche" data-group="niche">
+                <button type="button" role="checkbox" aria-checked="false" data-v="Freelancing &amp; career">Freelancing</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Tech &amp; dev">Tech &amp; dev</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Design">Design</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Writing">Writing</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Money &amp; finance">Money</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Comedy &amp; skits">Comedy</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Lifestyle">Lifestyle</button>
+                <button type="button" role="checkbox" aria-checked="false" data-v="Something else">Something else</button>
               </div>
             </div>
           </section>
