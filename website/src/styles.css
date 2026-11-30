@@ -1033,7 +1033,7 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 .hs { margin: 0; opacity: 0; animation: hscene 28s infinite both; will-change: opacity, transform; }
 .hs img { display: block; width: 100%; height: 100%; object-fit: cover; animation: hdrift 28s infinite both; will-change: transform; }
 .hs--1 { animation-delay: 0s; } .hs--2 { animation-delay: 7s; } .hs--3 { animation-delay: 14s; } .hs--4 { animation-delay: 21s; }
-.hs--1 img { animation-delay: 0s; } .hs--2 img { animation-delay: 7s; transform-origin: 70% 40%; } .hs--3 img { animation-delay: 14s; transform-origin: 60% 55%; } .hs--4 img { animation-delay: 21s; transform-origin: 40% 40%; }
+.hs--1 img { animation-delay: 0s; } .hs--2 img { animation-delay: 7s; transform-origin: 70% 40%; } .hs--3 img { animation-delay: 14s; transform-origin: 62% 52%; } .hs--4 img { animation-delay: 21s; transform-origin: 40% 40%; }
 @keyframes hscene { 0% { opacity: 0; } 4% { opacity: 1; } 25% { opacity: 1; } 29% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes hdrift { 0% { transform: scale(1.02) translate3d(0, 0, 0); } 29% { transform: scale(1.14) translate3d(-1.6%, -1%, 0); } 100% { transform: scale(1.14); } }
 /* the first scene is visible from the first frame (no empty flash while the loop starts) */
