@@ -1052,3 +1052,26 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 @keyframes hcap { 0% { opacity: 0; transform: translateX(-50%) translateY(10px); } 3% { opacity: 1; transform: translateX(-50%) translateY(0); } 22% { opacity: 1; transform: translateX(-50%) translateY(0); } 26% { opacity: 0; transform: translateX(-50%) translateY(-8px); } 100% { opacity: 0; } }
 @media (max-width: 960px) { .hero__caps { bottom: 14px; } .hc { font-size: 13px; padding: 7px 14px 7px 8px; } .hero__wash { background: linear-gradient(to bottom, rgba(254, 234, 39, .88) 0%, rgba(254, 234, 39, .84) 45%, rgba(254, 234, 39, .5) 78%, rgba(254, 234, 39, .4) 100%); } }
 @media (prefers-reduced-motion: reduce) { .hs, .hs img { animation: none; } .hs--1 { opacity: 1; } .hc { animation: none; } .hc--1 { opacity: 1; transform: translateX(-50%); } }
+
+/* ==========================================================================
+   Hero: dark overlay (#16130b at 0.7) over the motion background. Text/controls switch to brand yellow + cream for contrast.
+   ========================================================================== */
+.hero { background: #16130b; color: var(--cream); }
+.hero .hero__wash { background: rgba(22, 19, 11, .7); }
+.hero .hero__wash::after { content: none; }
+.hero .hero__bg { display: none; } /* the soft yellow blobs would glow through the dark overlay */
+.hero .hero__title { color: var(--yellow); }
+.hero .inline-pill { box-shadow: 0 0 0 .05em var(--yellow); }
+.hero .hero__lede, .hero .hero__proof { color: var(--cream); }
+.hero .avatars i { border-color: #16130b; }
+.hero .hero__scroll { color: var(--cream); } .hero .hero__scroll i { background: rgba(255, 249, 216, .35); }
+.hero .ring { border-color: var(--yellow); opacity: .85; }
+.hero .float-card, .hero .ph { box-shadow: 5px 5px 0 var(--yellow); color: var(--olive); }
+.hero .ph { border-color: var(--yellow); }
+.hero .ph--round { box-shadow: 0 0 0 .9cqw var(--yellow), 0 0 0 1.5cqw #16130b; }
+/* store buttons: yellow on dark */
+.hero .store { background: var(--yellow); color: var(--olive); border-color: var(--yellow); box-shadow: 5px 5px 0 rgba(254, 234, 39, .3); }
+.hero .store svg { background: var(--olive); color: var(--yellow); }
+.hero .store:hover { background: var(--cream); border-color: var(--cream); box-shadow: 8px 8px 0 rgba(254, 234, 39, .35); }
+/* scene captions */
+.hero .hc { background: var(--yellow); color: var(--olive); } .hero .hc b { background: var(--olive); color: var(--yellow); }
