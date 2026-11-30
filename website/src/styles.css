@@ -1023,3 +1023,14 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 .stat::after { background: linear-gradient(to top, var(--c) 6%, color-mix(in srgb, var(--c) 78%, transparent) 38%, color-mix(in srgb, var(--c) 15%, transparent) 78%); }
 .stat:hover::before { transform: scale(1.12); opacity: .8; }
 .stat[data-photo="1"] { --photo: url('/img/about/stat-1.webp'); } .stat[data-photo="2"] { --photo: url('/img/about/stat-2.webp'); } .stat[data-photo="3"] { --photo: url('/img/about/stat-3.webp'); } .stat[data-photo="4"] { --photo: url('/img/about/stat-4.webp'); }
+
+/* Hero store buttons side by side on phones */
+@media (max-width: 520px) {
+  .hero .stores { flex-wrap: nowrap; gap: 10px; }
+  .hero .store { width: auto; flex: 1 1 0; min-width: 0; padding: 11px 10px 11px 10px; gap: 8px; border-radius: 16px; }
+  .hero .store svg { width: 26px; height: 26px; padding: 4px; }
+  .hero .store span { min-width: 0; }
+  .hero .store small { font-size: 8.5px; letter-spacing: .02em; white-space: nowrap; }
+  .hero .store b { font-size: 17px; white-space: nowrap; }
+}
+@media (max-width: 350px) { .hero .store svg { display: none; } .hero .store { justify-content: center; } .hero .store span { text-align: center; } }
