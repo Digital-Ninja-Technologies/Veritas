@@ -1061,26 +1061,6 @@ $$('[data-count]').forEach((el) => {
   ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: n, duration: 1.6, ease: 'power3.out', onUpdate: () => (el.textContent = Math.round(o.v)) }) });
 });
 
-/* ------------------------------------------------------------------ hero: optional real video
-   Drop a muted loop at /public/video/hero.mp4 (and optionally hero.webm) and it replaces the photo loop automatically. */
-(function heroVideo() {
-  const media = $('#heroMedia'), vid = media && $('.hero__video', media);
-  if (!vid || reduce || navigator.connection?.saveData) return;
-  const tryType = async (src, type) => {
-    try {
-      const r = await fetch(src, { method: 'HEAD', cache: 'no-cache' });
-      return r.ok && (r.headers.get('content-type') || '').startsWith('video/') ? { src, type } : null;
-    } catch (e) { return null; }
-  };
-  (async () => {
-    const found = (await tryType('/video/hero.webm', 'video/webm')) || (await tryType('/video/hero.mp4', 'video/mp4'));
-    if (!found) return;
-    vid.innerHTML = `<source src="${found.src}" type="${found.type}">`;
-    vid.load();
-    vid.addEventListener('canplay', () => { vid.play().then(() => media.classList.add('has-video')).catch(() => {}); }, { once: true });
-  })();
-})();
-
 /* ------------------------------------------------------------------ boot */
 runLoader();
 addEventListener('load', () => ScrollTrigger.refresh());
