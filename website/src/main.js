@@ -116,7 +116,8 @@ function heroIntro() {
     .to('.hero [data-reveal]', { opacity: 1, y: 0, duration: 1, stagger: 0.09 }, 0.35)
     .from('.orbit', { scale: 0.82, opacity: 0, duration: 1.6, clearProps: 'transform,opacity' }, 0.1)
     .from('.chip', { opacity: 0, duration: 1.2, stagger: 0.08, clearProps: 'opacity' }, 0.5)
-    .from('.float-card', { opacity: 0, duration: 1, stagger: 0.15, clearProps: 'opacity' }, 0.9);
+    .from('.float-card', { opacity: 0, duration: 1, stagger: 0.15, clearProps: 'opacity' }, 0.9)
+    .from('.ph', { y: 46, opacity: 0, duration: 1.2, stagger: 0.14, clearProps: 'opacity,transform' }, 1.05);
 }
 
 function finishLoading() {
@@ -299,6 +300,7 @@ function runLoader() {
     seg.dataset.active = aud;
     btns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.aud === aud)));
     panels.forEach((p) => p.classList.toggle('is-on', p.dataset.panel === aud));
+    $$('.pph').forEach((p) => p.classList.toggle('is-on', p.dataset.aud === aud));
     Object.entries(screens).forEach(([k, el]) => el.classList.toggle('is-on', k === aud));
   }
   btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.aud)));

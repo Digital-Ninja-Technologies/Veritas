@@ -974,3 +974,44 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 @media (max-width: 560px) { .footer__ask-links { width: 100%; } .footer__ask-links li { flex: 1 1 auto; } .footer__ask-links a { width: 100%; justify-content: center; } }
 
 .footer__ask-note { flex-basis: 100%; margin: 0; font: 600 13px var(--mono); letter-spacing: .04em; color: var(--yellow); } .footer__ask-note[hidden] { display: none; }
+
+/* ==========================================================================
+   People photos (illustrative). Additive only: they sit beside / behind existing elements.
+   ========================================================================== */
+.fc-av { position: absolute; top: -17px; left: -13px; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--olive); box-shadow: 0 0 0 2.5px var(--yellow); background: var(--cream); }
+
+/* home hero (sized with container units so it scales with the orbit) */
+.ph { position: absolute; z-index: 3; margin: 0; background: #fff; border: 2.5px solid var(--olive); box-shadow: 5px 5px 0 var(--olive); }
+.ph img { display: block; width: 100%; object-fit: cover; }
+.ph--polaroid { width: 35cqw; right: -3cqw; bottom: -1cqw; padding: 1.5cqw 1.5cqw 0; border-radius: 3cqw; rotate: 5deg; animation: floaty 7s ease-in-out infinite; animation-delay: -2s; }
+.ph--polaroid img { aspect-ratio: 4 / 5; border-radius: 2cqw; }
+.ph--polaroid figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw; padding: 1.3cqw .4cqw 1.7cqw; font-size: 2.5cqw; line-height: 1; }
+.ph--polaroid figcaption b { font-weight: 800; letter-spacing: -.02em; } .ph--polaroid figcaption span { font: 600 1.9cqw var(--mono); opacity: .65; letter-spacing: .04em; }
+.ph--round { width: 21cqw; aspect-ratio: 1; left: 1cqw; top: 3cqw; border: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 .9cqw var(--yellow), 0 0 0 1.5cqw var(--olive); rotate: -4deg; }
+.ph--round img { height: 100%; }
+
+/* home app section: photo behind the phone, swaps with the toggle */
+.pph { position: absolute; z-index: -1; left: -3%; top: 3%; width: clamp(150px, 38%, 200px); margin: 0; padding: 7px 7px 0; background: #fff; border: 2.5px solid var(--olive); border-radius: 22px; box-shadow: 6px 6px 0 var(--olive); rotate: -7deg; opacity: 0; transform: translateY(24px) scale(.94); pointer-events: none; transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.pph.is-on { opacity: 1; transform: none; }
+.pph img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.pph figcaption { padding: 9px 4px 11px; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 960px) { .pph { z-index: 5; left: auto; right: 1%; top: auto; bottom: -3%; width: 104px; rotate: 6deg; } .pph figcaption { font-size: 9.5px; padding: 6px 2px 8px; } }
+
+/* about */
+.about-hero__photo { position: absolute; z-index: 1; left: -10%; bottom: -4%; width: min(40%, 190px); margin: 0; border: 2.5px solid var(--olive); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 5px 5px 0 var(--olive); rotate: -9deg; }
+.about-hero__photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transform: scaleX(-1); }
+@media (max-width: 900px) { .about-hero__photo { z-index: 3; left: auto; right: 4%; bottom: -34px; width: 118px; rotate: 7deg; } }
+.story__fig { position: relative; margin: 6px 0; border: 2px solid var(--yellow); border-radius: 28px; overflow: hidden; box-shadow: 8px 8px 0 var(--yellow); }
+.story__fig img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.story__fig figcaption { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); padding: 9px 16px; background: var(--yellow); color: var(--olive); border: 2px solid var(--olive); border-radius: 99px; font-weight: 700; font-size: 15px; line-height: 1.2; }
+
+/* veripals */
+.pcard { position: relative; }
+.pcard__ph { position: absolute; top: 16px; right: 16px; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--olive); box-shadow: 0 0 0 3px rgba(255, 255, 255, .55); rotate: 7deg; transition: rotate .5s var(--ease), scale .5s var(--ease); }
+.pcard:nth-child(even) .pcard__ph { rotate: -7deg; }
+.pcard:hover .pcard__ph { rotate: 0deg; scale: 1.07; }
+.pcard--d .pcard__ph { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(254, 234, 39, .25); }
+.pcard small { position: relative; z-index: 1; }
+.sticker--photo { width: clamp(88px, 12vw, 132px); padding: 0; border-radius: 22px; overflow: hidden; background: #fff; line-height: 0; }
+.sticker--photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
+@media (max-width: 560px) { .pcard__ph { width: 84px; height: 84px; } }
