@@ -115,7 +115,7 @@ function walkPose(el, off, p) {
 }
 
 function walkInTween() {
-  const A = $('.portrait__img--a');
+  const A = $('.pair--a');
   if (!A) return gsap.to({}, { duration: 0 });
   const o = { p: 0 };
   gsap.set(A, { y: travelOf(A) });
@@ -391,7 +391,7 @@ function runLoader() {
 
 /* ------------------------------------------------------------------ hero: second pair crossfades in on scroll */
 (function heroSwap() {
-  const a = $('.portrait__img--a'), b = $('.portrait__img--b');
+  const a = $('.pair--a'), b = $('.pair--b');
   if (!a || !b || reduce) return;
   gsap.set(b, { opacity: 1, y: () => travelOf(b) });
   const mm = gsap.matchMedia();
