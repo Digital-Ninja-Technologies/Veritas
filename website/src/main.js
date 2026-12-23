@@ -402,16 +402,18 @@ function runLoader() {
       p: 1, ease: 'none',
       scrollTrigger: st,
       onUpdate: () => {
-        const pa = clamp01(o.p / 0.62), pb = clamp01((o.p - 0.38) / 0.62);
-        walkPose(a, travelOf(a) * easeIO(pa), easeIO(pa));
-        walkPose(b, travelOf(b) * (1 - easeIO(pb)), easeIO(pb));
+        // first pair leaves late (ease-in), second arrives early (ease-out) so the stage is never empty
+        const pa = clamp01(o.p), pb = clamp01(o.p);
+        const ea = pa * pa, eb = 1 - (1 - pb) * (1 - pb);
+        walkPose(a, travelOf(a) * ea, ea);
+        walkPose(b, travelOf(b) * (1 - eb), eb);
       },
     });
   };
   // desktop: the hero holds still while they walk
   mm.add('(min-width: 1101px)', () => { build({ trigger: '.hero', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1, refreshPriority: 10 }); });
   // tablet / phone: they walk as the photo scrolls up the screen
-  mm.add('(max-width: 1100px)', () => { build({ trigger: '.portrait', start: 'top 60%', end: 'top 2%', scrub: 0.6 }); });
+  mm.add('(max-width: 1100px)', () => { build({ trigger: '.portrait', start: 'top 40%', end: 'top 3%', scrub: 0.6 }); });
 })();
 
 /* ------------------------------------------------------------------ store buttons */
