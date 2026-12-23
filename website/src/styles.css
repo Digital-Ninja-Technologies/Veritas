@@ -1063,7 +1063,7 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 @keyframes sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
 .hang--1 { --x: calc(50% - .005 * var(--pw)); --len: 36svh; --d: 7.5s; }
 .hang--2 { --x: calc(50% + .05 * var(--pw)); --len: 21svh; --d: 6.5s; --dl: -2s; }
-.hang--3 { --x: calc(50% + .36 * var(--pw)); --len: 42svh; --d: 8s; --dl: -4s; }
+.hang--3 { --x: calc(50% + .30 * var(--pw)); --len: 26svh; --d: 8s; --dl: -4s; }
 .hang--4 { --x: calc(50% + .46 * var(--pw)); --len: 22svh; --d: 7s; --dl: -1s; }
 .hang--5 { display: none; }
 
