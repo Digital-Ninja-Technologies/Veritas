@@ -104,6 +104,25 @@ if (finePointer && !reduce) {
 }
 
 /* ------------------------------------------------------------------ loader + hero intro */
+/* walking pose for the hero photos: slide + a small bounce and sway on every step */
+const travelOf = (el) => innerWidth / 2 + el.offsetWidth / 2 + 40;
+const clamp01 = (n) => Math.min(1, Math.max(0, n));
+const easeIO = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+function walkPose(el, x, p) {
+  const env = Math.sin(Math.PI * clamp01(p));           // 0 at rest, 1 mid-walk
+  const ph = clamp01(p) * Math.PI * 7;                  // ~7 steps per crossing
+  // sink a little while walking so the photo's bottom edge never lifts into view
+  gsap.set(el, { x, y: env * 28 - Math.abs(Math.sin(ph)) * 14 * env, rotation: Math.sin(ph) * 1.2 * env, transformOrigin: '50% 100%' });
+}
+
+function walkInTween() {
+  const A = $('.portrait__img--a');
+  if (!A) return gsap.to({}, { duration: 0 });
+  const o = { p: 0 };
+  gsap.set(A, { x: travelOf(A) });
+  return gsap.to(o, { p: 1, duration: reduce ? 0 : 2, ease: 'power2.out', onUpdate: () => walkPose(A, travelOf(A) * (1 - o.p), o.p), onComplete: () => gsap.set(A, { x: 0, y: 0, rotation: 0 }) });
+}
+
 function heroIntro() {
   const inners = $$('.hero__title .inner');
   if (!inners.length) {
@@ -114,7 +133,7 @@ function heroIntro() {
   gsap.set(inners, { yPercent: 115 });
   tl.to(inners, { yPercent: 0, duration: 1.3, stagger: 0.14 }, 0)
     .to('.hero [data-reveal]', { opacity: 1, y: 0, duration: 1, stagger: 0.09 }, 0.35)
-    .from('.portrait', { y: 70, opacity: 0, duration: 1.5, clearProps: 'transform,opacity' }, 0.15)
+    .add(walkInTween(), 0.15)
     .from('.hang', { opacity: 0, duration: 1.2, stagger: 0.12, clearProps: 'opacity' }, 0.7);
 }
 
@@ -375,16 +394,25 @@ function runLoader() {
 (function heroSwap() {
   const a = $('.portrait__img--a'), b = $('.portrait__img--b');
   if (!a || !b || reduce) return;
+  gsap.set(b, { opacity: 1, x: () => travelOf(b) });
   const mm = gsap.matchMedia();
-  const swap = (tl) => tl.to(a, { opacity: 0, ease: 'none', duration: 1 }, 0).to(b, { opacity: 1, ease: 'none', duration: 1 }, 0);
-  // desktop: the hero holds still for a moment while the pair changes
-  mm.add('(min-width: 1101px)', () => {
-    swap(gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=75%', pin: true, scrub: 0.5, anticipatePin: 1 } }));
-  });
-  // tablet / phone: the pair changes as the photo scrolls up the screen
-  mm.add('(max-width: 1100px)', () => {
-    swap(gsap.timeline({ scrollTrigger: { trigger: '.portrait', start: 'top 58%', end: 'top 6%', scrub: 0.5 } }));
-  });
+  // first pair walks out backwards (still facing us), second pair walks in from the other side
+  const build = (st) => {
+    const o = { p: 0 };
+    return gsap.to(o, {
+      p: 1, ease: 'none',
+      scrollTrigger: st,
+      onUpdate: () => {
+        const pa = clamp01(o.p / 0.62), pb = clamp01((o.p - 0.38) / 0.62);
+        walkPose(a, -travelOf(a) * easeIO(pa), easeIO(pa));
+        walkPose(b, travelOf(b) * (1 - easeIO(pb)), easeIO(pb));
+      },
+    });
+  };
+  // desktop: the hero holds still while they walk
+  mm.add('(min-width: 1101px)', () => { build({ trigger: '.hero', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 }); });
+  // tablet / phone: they walk as the photo scrolls up the screen
+  mm.add('(max-width: 1100px)', () => { build({ trigger: '.portrait', start: 'top 60%', end: 'top 2%', scrub: 0.6 }); });
 })();
 
 /* ------------------------------------------------------------------ store buttons */

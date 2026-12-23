@@ -1089,4 +1089,5 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 @media (prefers-reduced-motion: reduce) { .hang, .hang span, .portrait__vault img { animation: none; } }
 
 /* hero: second pair of freelancers crossfades over the first as you scroll */
-.portrait__img--b { position: absolute; inset: 0; opacity: 0; }
+.portrait__img--b { position: absolute; inset: 0; opacity: 0; will-change: transform; }
+.portrait__img--a { will-change: transform; }
