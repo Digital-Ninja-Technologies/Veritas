@@ -409,7 +409,7 @@ function runLoader() {
     });
   };
   // desktop: the hero holds still while they walk
-  mm.add('(min-width: 1101px)', () => { build({ trigger: '.hero', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 }); });
+  mm.add('(min-width: 1101px)', () => { build({ trigger: '.hero', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1, refreshPriority: 10 }); });
   // tablet / phone: they walk as the photo scrolls up the screen
   mm.add('(max-width: 1100px)', () => { build({ trigger: '.portrait', start: 'top 60%', end: 'top 2%', scrub: 0.6 }); });
 })();
