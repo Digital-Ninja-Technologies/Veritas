@@ -1105,11 +1105,11 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 }
 
 /* client sticker: bigger, die-cut look, placed in clear space beside the head */
-.role-sticker { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .7em; padding: .6em 1em .6em .75em; background: #FFF8D6; color: #372F01; border: 3px solid #fff; border-radius: 16px; box-shadow: 0 0 0 2.5px #372F01, 0 10px 0 2.5px rgba(55, 47, 1, .9), 0 20px 30px rgba(55, 47, 1, .25); font-size: clamp(10px, .82vw, 12px); }
-.role-sticker svg { width: 2.1em; height: 2.1em; flex: none; padding: .45em; border-radius: 50%; background: #372F01; fill: none; stroke: #FEEA27; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.role-sticker { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .7em; padding: .5em .95em .5em .6em; background: #FFF8D6; color: #372F01; border: 3px solid #fff; border-radius: 999px; border-width: 2px; box-shadow: 0 0 0 2px #372F01, 0 7px 0 2px rgba(55, 47, 1, .9), 0 14px 24px rgba(55, 47, 1, .22); font-size: clamp(11px, .95vw, 14px); }
+.role-sticker svg { width: 1.7em; height: 1.7em; flex: none; padding: .35em; border-radius: 50%; background: #372F01; fill: none; stroke: #FEEA27; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .role-sticker span { display: flex; flex-direction: column; line-height: 1.1; }
-.role-sticker b { font: 800 1.25em/1 var(--display, inherit); letter-spacing: -.02em; text-transform: uppercase; }
-.role-sticker small { font: 600 .72em var(--mono, ui-monospace, monospace); letter-spacing: .05em; text-transform: uppercase; opacity: .75; margin-top: .3em; }
+.role-sticker b { font: 700 1em/1 var(--mono, 'JetBrains Mono', ui-monospace, monospace); letter-spacing: .06em; text-transform: uppercase; }
+.role-sticker small { display: none; }
 .role-sticker--r { left: 52%; top: 30%; transform: rotate(4deg); }
 .role-sticker--l { left: -19%; top: 41%; transform: rotate(-5deg); }
 
@@ -1121,6 +1121,6 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
   .hero__aside .store b { font-size: 19px; }
 }
 @media (max-width: 1100px) {
-  .role-sticker--l { left: 1%; top: 31%; }
-  .role-sticker--r { left: 48%; top: 31%; }
+  .role-sticker--l { left: 3%; top: 17%; }
+  .role-sticker--r { left: 50%; top: 27%; }
 }
