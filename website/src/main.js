@@ -114,10 +114,9 @@ function heroIntro() {
   gsap.set(inners, { yPercent: 115 });
   tl.to(inners, { yPercent: 0, duration: 1.3, stagger: 0.14 }, 0)
     .to('.hero [data-reveal]', { opacity: 1, y: 0, duration: 1, stagger: 0.09 }, 0.35)
-    .from('.orbit', { scale: 0.82, opacity: 0, duration: 1.6, clearProps: 'transform,opacity' }, 0.1)
-    .from('.chip', { opacity: 0, duration: 1.2, stagger: 0.08, clearProps: 'opacity' }, 0.5)
-    .from('.float-card', { opacity: 0, duration: 1, stagger: 0.15, clearProps: 'opacity' }, 0.9)
-    .from('.ph', { y: 46, opacity: 0, duration: 1.2, stagger: 0.14, clearProps: 'opacity,transform' }, 1.05);
+    .from('.portrait', { y: 70, opacity: 0, duration: 1.5, clearProps: 'transform,opacity' }, 0.15)
+    .from('.portrait__vault', { opacity: 0, duration: 1.2, clearProps: 'opacity' }, 0.9)
+    .from('.hang', { opacity: 0, duration: 1.2, stagger: 0.12, clearProps: 'opacity' }, 0.7);
 }
 
 function finishLoading() {
@@ -371,12 +370,6 @@ function runLoader() {
   });
   const giant = $('.footer__giant span');
   if (giant) gsap.from(giant, { yPercent: 60, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.footer__giant', start: 'top 95%', once: true } });
-  const orbit = $('.hero__visual');
-  if (orbit && finePointer) {
-    const a = $('.ring--a'), b = $('.ring--b');
-    const ax = gsap.quickTo(a, 'x', { duration: 1, ease: 'power3' }), bx = gsap.quickTo(b, 'x', { duration: 1, ease: 'power3' });
-    $('.hero').addEventListener('pointermove', (e) => { const k = (e.clientX / innerWidth - 0.5) * 36; ax(k); bx(-k); });
-  }
 })();
 
 /* ------------------------------------------------------------------ store buttons */
