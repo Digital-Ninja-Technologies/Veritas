@@ -1098,3 +1098,8 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 .role-tag--client { background: #FFF8D6; color: #372F01; }
 .role-tag--l { left: 4%; top: 31%; transform: rotate(-4deg); }
 .role-tag--r { right: 2%; top: 44%; transform: rotate(3deg); }
+
+/* hero: on desktop the sub-heading + store buttons sit at the bottom-right of the screen */
+@media (min-width: 1101px) {
+  .hero__aside { position: absolute; right: 0; bottom: 72px; grid-column: auto; grid-row: auto; padding-top: 0; width: clamp(260px, 24vw, 330px); }
+}
