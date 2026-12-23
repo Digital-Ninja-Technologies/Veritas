@@ -1101,5 +1101,5 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 
 /* hero: on desktop the sub-heading + store buttons sit at the bottom-right of the screen */
 @media (min-width: 1101px) {
-  .hero__aside { position: absolute; right: 0; bottom: 72px; grid-column: auto; grid-row: auto; padding-top: 0; width: clamp(260px, 24vw, 330px); }
+  .hero__aside { position: absolute; right: 0; top: 50%; transform: translateY(-50%); grid-column: auto; grid-row: auto; padding-top: 0; width: clamp(260px, 24vw, 330px); }
 }
