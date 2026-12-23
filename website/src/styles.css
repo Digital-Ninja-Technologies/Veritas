@@ -1105,7 +1105,7 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 }
 
 /* client sticker: bigger, die-cut look, placed in clear space beside the head */
-.role-sticker { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .7em; padding: .6em 1em .6em .75em; background: #FFF8D6; color: #372F01; border: 3px solid #fff; border-radius: 16px; box-shadow: 0 0 0 2.5px #372F01, 0 10px 0 2.5px rgba(55, 47, 1, .9), 0 20px 30px rgba(55, 47, 1, .25); font-size: clamp(12px, 1.05vw, 15px); }
+.role-sticker { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .7em; padding: .6em 1em .6em .75em; background: #FFF8D6; color: #372F01; border: 3px solid #fff; border-radius: 16px; box-shadow: 0 0 0 2.5px #372F01, 0 10px 0 2.5px rgba(55, 47, 1, .9), 0 20px 30px rgba(55, 47, 1, .25); font-size: clamp(10px, .82vw, 12px); }
 .role-sticker svg { width: 2.1em; height: 2.1em; flex: none; padding: .45em; border-radius: 50%; background: #372F01; fill: none; stroke: #FEEA27; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .role-sticker span { display: flex; flex-direction: column; line-height: 1.1; }
 .role-sticker b { font: 800 1.25em/1 var(--display, inherit); letter-spacing: -.02em; text-transform: uppercase; }
