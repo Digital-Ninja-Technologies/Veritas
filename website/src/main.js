@@ -115,7 +115,6 @@ function heroIntro() {
   tl.to(inners, { yPercent: 0, duration: 1.3, stagger: 0.14 }, 0)
     .to('.hero [data-reveal]', { opacity: 1, y: 0, duration: 1, stagger: 0.09 }, 0.35)
     .from('.portrait', { y: 70, opacity: 0, duration: 1.5, clearProps: 'transform,opacity' }, 0.15)
-    .from('.portrait__vault', { opacity: 0, duration: 1.2, clearProps: 'opacity' }, 0.9)
     .from('.hang', { opacity: 0, duration: 1.2, stagger: 0.12, clearProps: 'opacity' }, 0.7);
 }
 

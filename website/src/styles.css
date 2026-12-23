@@ -1039,7 +1039,7 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 .hero { background: radial-gradient(ellipse 58% 72% at 50% 64%, #FFF48F 0%, var(--yellow) 58%, #F7DC12 100%); display: block; padding: 0; min-height: max(100svh, 720px); }
 .hero__bg { display: none; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; gap: 0 24px; min-height: max(100svh, 720px); padding-top: 128px; }
-.hero__head { grid-column: 1; grid-row: 1; position: relative; z-index: 3; container-type: inline-size; width: clamp(340px, calc(50vw - 215px), 500px); }
+.hero__head { grid-column: 1; grid-row: 1; position: relative; z-index: 3; container-type: inline-size; width: clamp(300px, calc(50vw - 260px), 470px); }
 .hero__head .hero__title { margin-top: 18px; }
 .hero__aside { grid-column: 2; grid-row: 1; justify-self: end; position: relative; z-index: 3; width: min(100%, 330px); padding-top: 92px; }
 .hero__aside .hero__lede { font-size: 17px; line-height: 1.45; margin-bottom: 22px; }
@@ -1055,16 +1055,16 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 .hero__scroll { left: auto; right: var(--gutter); }
 
 /* coins hanging on thin strings */
-.hang { position: absolute; top: 0; left: var(--x); transform-origin: 50% 0; animation: sway var(--d, 7s) ease-in-out var(--dl, 0s) infinite; }
+.hang { --pw: min(46vw, 64svh); position: absolute; top: 0; left: var(--x); transform-origin: 50% 0; animation: sway var(--d, 7s) ease-in-out var(--dl, 0s) infinite; }
 .hang i { display: block; width: 1.5px; height: var(--len); background: rgba(55, 47, 1, .5); margin-left: -.75px; }
 .hang span { position: absolute; left: 0; top: var(--len); translate: -50% -4px; display: grid; place-items: center; align-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--olive); color: var(--yellow); border: 2px solid var(--yellow); box-shadow: 0 10px 18px rgba(55, 47, 1, .25); font-weight: 800; font-size: 14px; line-height: 1; text-align: center; }
 .hang small { display: block; font: 600 7.5px var(--mono); letter-spacing: .05em; opacity: .75; margin-top: 2px; }
 @keyframes coinfloat { 50% { transform: translateY(-10px); } }
 @keyframes sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
-.hang--1 { --x: 41%; --len: 36svh; --d: 7.5s; }
-.hang--2 { --x: 58.5%; --len: 27svh; --d: 6.5s; --dl: -2s; }
-.hang--3 { --x: 63%; --len: 44svh; --d: 8s; --dl: -4s; }
-.hang--4 { --x: 66.5%; --len: 17svh; --d: 7s; --dl: -1s; }
+.hang--1 { --x: calc(50% - .005 * var(--pw)); --len: 24svh; --d: 7.5s; }
+.hang--2 { --x: calc(50% + .07 * var(--pw)); --len: 36svh; --d: 6.5s; --dl: -2s; }
+.hang--3 { --x: calc(50% + .36 * var(--pw)); --len: 42svh; --d: 8s; --dl: -4s; }
+.hang--4 { --x: calc(50% + .46 * var(--pw)); --len: 22svh; --d: 7s; --dl: -1s; }
 .hang--5 { display: none; }
 
 @media (max-width: 1100px) {
@@ -1083,7 +1083,7 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
   .hang i { display: none; }
   .hang span { top: var(--ty); width: 40px; height: 40px; font-size: 12.5px; animation: coinfloat var(--d, 6s) ease-in-out var(--dl, 0s) infinite; }
   .hang small { font-size: 6.5px; }
-  .hang--1 { --x: 9%; --ty: 14%; } .hang--5 { --x: 20%; --ty: 40%; --d: 7s; --dl: -3s; }
-  .hang--2 { --x: 91%; --ty: 20%; } .hang--3 { --x: 81%; --ty: 46%; --d: 7.5s; } .hang--4 { --x: 71%; --ty: 3%; }
+  .hang--1 { --x: 12%; --ty: 30%; } .hang--5 { --x: 28%; --ty: 1%; --d: 7s; --dl: -3s; }
+  .hang--2 { --x: 49%; --ty: 26%; } .hang--3 { --x: 66%; --ty: 1%; --d: 7.5s; } .hang--4 { --x: 87%; --ty: 24%; }
 }
 @media (prefers-reduced-motion: reduce) { .hang, .hang span, .portrait__vault img { animation: none; } }
