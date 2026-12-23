@@ -104,22 +104,21 @@ if (finePointer && !reduce) {
 }
 
 /* ------------------------------------------------------------------ loader + hero intro */
-/* walking pose for the hero photos: slide + a small bounce and sway on every step */
-const travelOf = (el) => innerWidth / 2 + el.offsetWidth / 2 + 40;
+/* hero photos rise up from below / sink back down, with a small step-bounce and sway on the way */
+const travelOf = (el) => el.offsetHeight + 60;
 const clamp01 = (n) => Math.min(1, Math.max(0, n));
 const easeIO = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-function walkPose(el, x, p) {
-  const env = Math.sin(Math.PI * clamp01(p));           // 0 at rest, 1 mid-walk
-  const ph = clamp01(p) * Math.PI * 7;                  // ~7 steps per crossing
-  // sink a little while walking so the photo's bottom edge never lifts into view
-  gsap.set(el, { x, y: env * 28 - Math.abs(Math.sin(ph)) * 14 * env, rotation: Math.sin(ph) * 1.2 * env, transformOrigin: '50% 100%' });
+function walkPose(el, off, p) {
+  const env = Math.sin(Math.PI * clamp01(p));           // 0 at rest, 1 mid-way
+  const ph = clamp01(p) * Math.PI * 7;                  // ~7 steps
+  gsap.set(el, { x: Math.sin(ph) * 7 * env, y: off - Math.abs(Math.sin(ph)) * 12 * env, rotation: Math.sin(ph) * 1.1 * env, transformOrigin: '50% 100%' });
 }
 
 function walkInTween() {
   const A = $('.portrait__img--a');
   if (!A) return gsap.to({}, { duration: 0 });
   const o = { p: 0 };
-  gsap.set(A, { x: travelOf(A) });
+  gsap.set(A, { y: travelOf(A) });
   return gsap.to(o, { p: 1, duration: reduce ? 0 : 2, ease: 'power2.out', onUpdate: () => walkPose(A, travelOf(A) * (1 - o.p), o.p), onComplete: () => gsap.set(A, { x: 0, y: 0, rotation: 0 }) });
 }
 
@@ -394,9 +393,9 @@ function runLoader() {
 (function heroSwap() {
   const a = $('.portrait__img--a'), b = $('.portrait__img--b');
   if (!a || !b || reduce) return;
-  gsap.set(b, { opacity: 1, x: () => travelOf(b) });
+  gsap.set(b, { opacity: 1, y: () => travelOf(b) });
   const mm = gsap.matchMedia();
-  // first pair walks out backwards (still facing us), second pair walks in from the other side
+  // first pair sinks back down out of view (still facing us), second pair rises up from below
   const build = (st) => {
     const o = { p: 0 };
     return gsap.to(o, {
@@ -404,7 +403,7 @@ function runLoader() {
       scrollTrigger: st,
       onUpdate: () => {
         const pa = clamp01(o.p / 0.62), pb = clamp01((o.p - 0.38) / 0.62);
-        walkPose(a, -travelOf(a) * easeIO(pa), easeIO(pa));
+        walkPose(a, travelOf(a) * easeIO(pa), easeIO(pa));
         walkPose(b, travelOf(b) * (1 - easeIO(pb)), easeIO(pb));
       },
     });
