@@ -371,6 +371,22 @@ function runLoader() {
   if (giant) gsap.from(giant, { yPercent: 60, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.footer__giant', start: 'top 95%', once: true } });
 })();
 
+/* ------------------------------------------------------------------ hero: second pair crossfades in on scroll */
+(function heroSwap() {
+  const a = $('.portrait__img--a'), b = $('.portrait__img--b');
+  if (!a || !b || reduce) return;
+  const mm = gsap.matchMedia();
+  const swap = (tl) => tl.to(a, { opacity: 0, ease: 'none', duration: 1 }, 0).to(b, { opacity: 1, ease: 'none', duration: 1 }, 0);
+  // desktop: the hero holds still for a moment while the pair changes
+  mm.add('(min-width: 1101px)', () => {
+    swap(gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=75%', pin: true, scrub: 0.5, anticipatePin: 1 } }));
+  });
+  // tablet / phone: the pair changes as the photo scrolls up the screen
+  mm.add('(max-width: 1100px)', () => {
+    swap(gsap.timeline({ scrollTrigger: { trigger: '.portrait', start: 'top 58%', end: 'top 6%', scrub: 0.5 } }));
+  });
+})();
+
 /* ------------------------------------------------------------------ store buttons */
 $$('[data-store]').forEach((a) => {
   const url = STORE_URLS[a.dataset.store];

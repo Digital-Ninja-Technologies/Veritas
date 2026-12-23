@@ -1061,8 +1061,8 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
 .hang small { display: block; font: 600 7.5px var(--mono); letter-spacing: .05em; opacity: .75; margin-top: 2px; }
 @keyframes coinfloat { 50% { transform: translateY(-10px); } }
 @keyframes sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
-.hang--1 { --x: calc(50% - .005 * var(--pw)); --len: 24svh; --d: 7.5s; }
-.hang--2 { --x: calc(50% + .07 * var(--pw)); --len: 36svh; --d: 6.5s; --dl: -2s; }
+.hang--1 { --x: calc(50% - .005 * var(--pw)); --len: 36svh; --d: 7.5s; }
+.hang--2 { --x: calc(50% + .05 * var(--pw)); --len: 21svh; --d: 6.5s; --dl: -2s; }
 .hang--3 { --x: calc(50% + .36 * var(--pw)); --len: 42svh; --d: 8s; --dl: -4s; }
 .hang--4 { --x: calc(50% + .46 * var(--pw)); --len: 22svh; --d: 7s; --dl: -1s; }
 .hang--5 { display: none; }
@@ -1087,3 +1087,6 @@ html:not(.nav-blob) .nav__links a.is-active, html:not(.nav-blob) .nav__links a[a
   .hang--2 { --x: 49%; --ty: 26%; } .hang--3 { --x: 66%; --ty: 1%; --d: 7.5s; } .hang--4 { --x: 87%; --ty: 24%; }
 }
 @media (prefers-reduced-motion: reduce) { .hang, .hang span, .portrait__vault img { animation: none; } }
+
+/* hero: second pair of freelancers crossfades over the first as you scroll */
+.portrait__img--b { position: absolute; inset: 0; opacity: 0; }
